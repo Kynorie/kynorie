@@ -4,214 +4,377 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YouXNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;1,800&display=swap" rel="stylesheet">
 <style>
+
+    :root {
+        color-scheme: light;
+        --bg: #fbfbfc;
+        --glass: rgba(255, 255, 255, 0.7);
+        --line: rgba(0, 0, 0, 0.11);
+        --fg: #111214;
+        --mut: #5b5d66;
+        --red: #d90012;
+        --grid: rgba(0, 0, 0, 0.05);
+        --rim: rgba(0, 0, 0, 0.35);
+        --sans: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body.dark-mode {
+        color-scheme: dark;
+        --bg: #111214;
+        --glass: rgba(34, 35, 40, 0.7);
+        --line: rgba(255, 255, 255, 0.12);
+        --fg: #f2f2f4;
+        --mut: #a1a3ad;
+        --red: #ff4651;
+        --grid: rgba(255, 255, 255, 0.045);
+        --rim: rgba(255, 255, 255, 0.22);
+    }
 
     * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+        border-radius: 0;
     }
 
     body {
         min-height: 100vh;
-        background-color: #e4e4e4;
-        background-image: linear-gradient(to bottom, #eeeeee, #d8d8d8);
-        font-family: "Lucida Grande", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        color: #333333;
-        padding: 50px 20px;
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
     }
 
-    body.dark-mode {
-        background-color: #1a1a1a;
-        background-image: linear-gradient(to bottom, #242424, #141414);
-        color: #cccccc;
-    }
-
-    .wrapper {
-        max-width: 700px;
+    main {
+        max-width: 1080px;
         margin: 0 auto;
-        background-color: #ffffff;
-        border: 1px solid #b8b8b8;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15), 0 0 0 4px #f0f0f0;
-        padding: 45px 50px 50px 50px;
-        text-align: center;
+        padding: 0 clamp(16px, 4vw, 40px) 140px;
     }
 
-    body.dark-mode .wrapper {
-        background-color: #262626;
-        border: 1px solid #000000;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 4px #1f1f1f;
+    .hero {
+        text-align: center;
+        padding: clamp(80px, 11vw, 128px) 0 clamp(16px, 4vw, 40px);
     }
 
     h1 {
-        font-size: 42px;
-        font-weight: bold;
-        color: #1a1a1a;
-        text-shadow: 0 1px 0 #ffffff;
-        letter-spacing: -1px;
-        margin-bottom: 8px;
-    }
-
-    body.dark-mode h1 {
-        color: #eeeeee;
-        text-shadow: 0 1px 0 #000000;
+        font: italic 800 clamp(56px, 13vw, 112px)/1 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: -0.05em;
     }
 
     .red-text {
-        color: #ff0000;
+        color: var(--red);
     }
 
     .tagline {
-        font-size: 14px;
-        color: #666666;
-        margin-bottom: 30px;
+        max-width: 52ch;
+        margin: 24px auto 34px;
+        color: var(--mut);
+        font-size: 18px;
+        text-wrap: balance;
     }
 
-    body.dark-mode .tagline {
-        color: #999999;
+    a.download-button {
+        display: inline-block;
+        padding: 14px 32px;
+        background: var(--fg);
+        color: var(--bg);
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+        transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    a.download-button:hover {
+        background: #d90012;
+        color: #ffffff;
+        box-shadow: 0 14px 34px -12px #d90012;
+    }
+
+    .disclaimer {
+        margin-top: 14px;
+        color: var(--mut);
+        font-size: 13px;
+    }
+
+    figure {
+        margin-top: 56px;
+        filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.3)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
+    }
+
+    .rim,
+    .win,
+    .cap {
+        border-radius: var(--r);
+        clip-path: inset(0 round var(--r));
+    }
+
+    .rim {
+        --r: 21px;
+        padding: 1px;
+        background: var(--rim);
+    }
+
+    .win {
+        --r: 20px;
+        background: #2a2a2c;
+    }
+
+    .bar {
+        display: grid;
+        grid-template-columns: 1fr minmax(0, 400px) 1fr;
+        align-items: center;
+        gap: 12px;
+        height: 54px;
+        padding: 0 18px;
+        border-bottom: 1px solid #111112;
+        color: #dcdce0;
+        font: 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, sans-serif;
+    }
+
+    .side {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .side.end {
+        justify-content: flex-end;
+    }
+
+    .cap {
+        --r: 999px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 34px;
+        padding: 0 11px;
+        background: linear-gradient(#3b3b3f, #353538);
+        box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+    }
+
+    .address {
+        gap: 8px;
+    }
+
+    .address span {
+        flex: 1;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .lights {
+        flex: none;
+        width: 60px;
+        height: 14px;
+        margin-right: 8px;
+    }
+
+    .glyph {
+        opacity: 0;
+    }
+
+    .lights:hover .glyph {
+        opacity: 0.55;
+    }
+
+    .ic {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .dim {
+        opacity: 0.35;
+    }
+
+    figure a {
+        display: block;
     }
 
     .screenshot {
         display: block;
         width: 100%;
         height: auto;
-        border: 1px solid #b8b8b8;
-        margin-bottom: 22px;
-    }
-
-    body.dark-mode .screenshot {
-        border: 1px solid #000000;
-    }
-
-    .download-area {
-        margin-top: 35px;
-    }
-
-    a.download-button {
-        display: inline-block;
-        background-color: #5b9fd8;
-        background-image: linear-gradient(to bottom, #7dbdf0, #3f83c4);
-        color: #ffffff;
-        font-size: 18px;
-        font-weight: bold;
-        text-decoration: none;
-        text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
-        padding: 12px 30px;
-        border: 1px solid #2f6ba3;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
-    }
-
-    a.download-button:hover {
-        background-image: linear-gradient(to bottom, #8dc6f2, #4a8dcb);
-    }
-
-    a.download-button:active {
-        background-image: linear-gradient(to bottom, #3f83c4, #7dbdf0);
-    }
-
-    .disclaimer {
-        font-size: 11px;
-        color: #999999;
-        margin-top: 10px;
-    }
-
-    body.dark-mode .disclaimer {
-        color: #777777;
     }
 
     .mode-toggle {
-        position: fixed;
+        position: absolute;
         top: 20px;
         right: 20px;
-        background-color: #f4f4f4;
-        background-image: linear-gradient(to bottom, #ffffff, #e0e0e0);
-        border: 1px solid #b0b0b0;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.2);
-        padding: 7px 14px;
-        font-size: 12px;
-        font-weight: bold;
-        color: #444444;
+    }
+
+    .mode-toggle,
+    .cookie-banner button {
+        padding: 8px 16px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        color: var(--fg);
+        font: 500 13px var(--sans);
         cursor: pointer;
+        transition: border-color 0.2s;
     }
 
-    .mode-toggle:hover {
-        background-image: linear-gradient(to bottom, #ffffff, #d4d4d4);
+    .mode-toggle:hover,
+    .cookie-banner button:hover {
+        border-color: var(--fg);
     }
 
-    body.dark-mode .mode-toggle {
-        background-color: #3a3a3a;
-        background-image: linear-gradient(to bottom, #454545, #2c2c2c);
-        border: 1px solid #000000;
-        color: #dddddd;
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 3px;
     }
 
-    body.dark-mode .mode-toggle:hover {
-        background-image: linear-gradient(to bottom, #4f4f4f, #262626);
+    figure a:focus-visible {
+        outline-offset: -4px;
     }
 
     .cookie-banner {
         position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #2b2b2b;
-        background-image: linear-gradient(to bottom, #3a3a3a, #232323);
-        border-top: 1px solid #000000;
-        box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.3);
-        padding: 14px 20px;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 100;
+        max-width: 640px;
+        margin: 0 auto;
         display: flex;
         align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 14px;
-        z-index: 100;
-    }
-
-    .cookie-banner p {
-        color: #cccccc;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 12px 12px 18px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.45);
+        -webkit-backdrop-filter: blur(20px) saturate(1.8);
+        backdrop-filter: blur(20px) saturate(1.8);
         font-size: 13px;
     }
 
     .cookie-banner button {
-        background-color: #5b9fd8;
-        background-image: linear-gradient(to bottom, #7dbdf0, #3f83c4);
-        color: #ffffff;
-        font-size: 12px;
-        font-weight: bold;
-        text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
-        border: 1px solid #2f6ba3;
-        padding: 7px 18px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+        flex: none;
+        background: var(--fg);
+        color: var(--bg);
+    }
+
+    section {
+        max-width: 760px;
+        margin: 96px auto 0;
+    }
+
+    h2 {
+        margin-bottom: 18px;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+    }
+
+    h3 {
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    #supported {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 0 24px;
+        max-height: 360px;
+        overflow: auto;
+        list-style: none;
+    }
+
+    #supported li {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+    }
+
+    #supported .group {
+        grid-column: 1 / -1;
+        font-weight: 600;
+    }
+
+    dl {
+        display: grid;
+        grid-template-columns: 70px 1fr;
+        gap: 6px 16px;
+        margin-top: 24px;
+    }
+
+    dt {
+        font-weight: 600;
+    }
+
+    .note {
+        margin-top: 18px;
+        color: var(--mut);
+        font-size: 14px;
+    }
+
+    .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 18px 0 24px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .tabs button {
+        padding: 10px 14px;
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        color: var(--mut);
+        font: 500 14px var(--sans);
         cursor: pointer;
     }
 
-    .cookie-banner button:hover {
-        background-image: linear-gradient(to bottom, #8dc6f2, #4a8dcb);
+    .tabs button.on {
+        border-bottom-color: var(--red);
+        color: var(--fg);
     }
 
-    @media (max-width: 600px) {
-        .wrapper {
-            padding: 30px 20px 35px 20px;
+    ol {
+        padding-left: 22px;
+    }
+
+    ol li {
+        margin-bottom: 22px;
+    }
+
+    ol p {
+        margin-top: 10px;
+    }
+
+    pre,
+    code {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 13px;
+    }
+
+    pre {
+        overflow-x: auto;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        user-select: all;
+    }
+
+    @media (max-width: 760px) {
+        .bar {
+            grid-template-columns: auto minmax(0, 1fr);
+            height: 48px;
+            padding: 0 12px;
         }
 
-        h1 {
-            font-size: 32px;
-        }
-
-        .mode-toggle {
-            top: 12px;
-            right: 12px;
-            padding: 6px 10px;
-            font-size: 11px;
-        }
-
-        .cookie-banner {
-            padding: 12px 16px;
-            text-align: center;
-        }
-
-        .cookie-banner p {
-            font-size: 12px;
+        .hide,
+        .side.end {
+            display: none;
         }
     }
 
@@ -221,20 +384,106 @@
 
     <button class="mode-toggle" id="modeToggle" onclick="toggleDarkMode()">Dark Mode</button>
 
-    <div class="wrapper">
+    <main>
 
-        <h1>You<span class="red-text">XNG</span></h1>
-        <p class="tagline">A simple, locally hosted video downloader powered by yt-dlp. Works with YouTube, TikTok, Twitter, Reddit and more.</p>
-
-        <img class="screenshot" src="/youxng/images/youxng.png" alt="YouXNG screenshot">
-        <img class="screenshot" src="/youxng/images/youxng2.png" alt="YouXNG screenshot 2">
-
-        <div class="download-area">
+        <div class="hero">
+            <h1>You<span class="red-text">XNG</span></h1>
+            <p class="tagline">A simple, locally hosted video downloader powered by yt-dlp. Works with YouTube, TikTok, Twitter, Reddit and more.</p>
             <a href="https://github.com/kynorie/youxng" class="download-button">Download YouXNG*</a>
             <p class="disclaimer">*Requires Python and ffmpeg.</p>
         </div>
 
-    </div>
+        <figure>
+            <div class="rim">
+                <div class="win">
+                    <div class="bar">
+                        <div class="side">
+                            <svg class="lights" viewBox="0 0 60 14" aria-hidden="true"><circle cx="7" cy="7" r="6.75" fill="#ff5f57" stroke="#e0443e" stroke-width=".5"/><circle cx="30" cy="7" r="6.75" fill="#febc2e" stroke="#dea123" stroke-width=".5"/><circle cx="53" cy="7" r="6.75" fill="#28c840" stroke="#1aab29" stroke-width=".5"/><g class="glyph"><path d="M4.4 4.4l5.2 5.2M9.6 4.4L4.4 9.6M26.2 7h7.6" fill="none" stroke="#000" stroke-width="1.3"/><path d="M50 10V5l5 5zM56 4v5l-5-5z" fill="#000"/></g></svg>
+                            <span class="cap hide"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="3"/><path d="M8 4v12"/></svg></span>
+                            <span class="cap hide"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg><svg class="ic dim" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></span>
+                        </div>
+                        <div class="cap address"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="9" rx="2"/><path d="M4.5 15h11M4.5 17.5h7"/></svg><span>127.0.0.1:3003</span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.8-4.1M14.2 2.8v3.4h-3.4"/></svg></div>
+                        <div class="side end"><span class="cap hide"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 8H5v9.5h10V8h-2M10 12.5V2.5M7 5.3l3-2.8 3 2.8"/></svg><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6.5" width="11" height="11" rx="2.5"/><path d="M7 3h7.5A2.5 2.5 0 0 1 17 5.5V13"/></svg></span></div>
+                    </div>
+                    <a href="/youxng/images/youxng.png"><img class="screenshot" src="/youxng/images/youxng.png" alt="YouXNG home screen with the platform menu open"></a>
+                </div>
+            </div>
+        </figure>
+
+        <figure>
+            <div class="rim">
+                <div class="win">
+                    <div class="bar">
+                        <div class="side">
+                            <svg class="lights" viewBox="0 0 60 14" aria-hidden="true"><circle cx="7" cy="7" r="6.75" fill="#ff5f57" stroke="#e0443e" stroke-width=".5"/><circle cx="30" cy="7" r="6.75" fill="#febc2e" stroke="#dea123" stroke-width=".5"/><circle cx="53" cy="7" r="6.75" fill="#28c840" stroke="#1aab29" stroke-width=".5"/><g class="glyph"><path d="M4.4 4.4l5.2 5.2M9.6 4.4L4.4 9.6M26.2 7h7.6" fill="none" stroke="#000" stroke-width="1.3"/><path d="M50 10V5l5 5zM56 4v5l-5-5z" fill="#000"/></g></svg>
+                            <span class="cap hide"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="3"/><path d="M8 4v12"/></svg></span>
+                            <span class="cap hide"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg><svg class="ic dim" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></span>
+                        </div>
+                        <div class="cap address"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="9" rx="2"/><path d="M4.5 15h11M4.5 17.5h7"/></svg><span>127.0.0.1:3003</span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.8-4.1M14.2 2.8v3.4h-3.4"/></svg></div>
+                        <div class="side end"><span class="cap hide"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 8H5v9.5h10V8h-2M10 12.5V2.5M7 5.3l3-2.8 3 2.8"/></svg><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6.5" width="11" height="11" rx="2.5"/><path d="M7 3h7.5A2.5 2.5 0 0 1 17 5.5V13"/></svg></span></div>
+                    </div>
+                    <a href="/youxng/images/youxng2.png"><img class="screenshot" src="/youxng/images/youxng2.png" alt="YouXNG settings screen"></a>
+                </div>
+            </div>
+        </figure>
+
+        <section>
+            <h2>What it can download</h2>
+            <ul id="supported">
+                <li>YouTube</li>
+                <li>Twitter (X)</li>
+                <li>TikTok</li>
+                <li>Reddit</li>
+                <li>SoundCloud</li>
+                <li>Twitch</li>
+                <li>Bluesky</li>
+                <li>Newgrounds</li>
+            </ul>
+            <dl>
+                <dt>Video</dt>
+                <dd>MP4 or MKV, in the resolutions the video offers</dd>
+                <dt>Audio</dt>
+                <dd>MP3, OGG, M4A, FLAC, WAV or OPUS</dd>
+            </dl>
+            <p class="note">Private and sign-in-only posts may not download. Only download what you have the right to download.</p>
+        </section>
+
+        <section>
+            <h2>How to install</h2>
+            <p>You need Python 3.9 or newer, ffmpeg, Git and a web browser.</p>
+            <div class="tabs">
+                <button type="button" class="on" data-os="debian">Debian / Ubuntu</button>
+                <button type="button" data-os="arch">Arch</button>
+                <button type="button" data-os="fedora">Fedora</button>
+                <button type="button" data-os="windows">Windows</button>
+            </div>
+            <ol>
+                <li>
+                    <h3>Install the requirements</h3>
+                    <pre id="deps">sudo apt install ffmpeg git python3-venv</pre>
+                </li>
+                <li>
+                    <h3>Get the code</h3>
+                    <pre>git clone https://github.com/kynorie/youxng.git
+cd youxng</pre>
+                </li>
+                <li>
+                    <h3>Set up Python</h3>
+                    <pre id="env">python3 -m venv venv
+source venv/bin/activate
+pip install flask yt-dlp</pre>
+                </li>
+                <li>
+                    <h3>Run it</h3>
+                    <pre>python youxng.py</pre>
+                    <p>Your browser should open by itself. If it does not, go to <code>http://127.0.0.1:3003</code>. Press <code>Ctrl+C</code> in the terminal to stop.</p>
+                </li>
+            </ol>
+            <p class="note" id="winNote" hidden>Get Python from python.org and tick “Add Python to PATH”. Open a new terminal after installing ffmpeg. In Command Prompt, use <code>venv\Scripts\activate.bat</code>. If PowerShell blocks scripts, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once.</p>
+            <p class="note">If downloads stop working, update yt-dlp with <code>pip install -U yt-dlp</code>.</p>
+        </section>
+
+    </main>
 
     <div class="cookie-banner" id="cookieBanner">
         <p>This site uses cookies to remember your dark mode preference.</p>
@@ -260,14 +509,61 @@
         }
 
         (function () {
-            if (localStorage.getItem("youxng-dark-mode") === "1") {
-                applyDarkMode(true);
-            }
+            var saved = localStorage.getItem("youxng-dark-mode");
+            applyDarkMode(saved === null ? window.matchMedia("(prefers-color-scheme: dark)").matches : saved === "1");
 
             if (localStorage.getItem("youxng-cookies-accepted") === "1") {
                 document.getElementById("cookieBanner").style.display = "none";
             }
         })();
+
+        var setup = {
+            debian: ["sudo apt install ffmpeg git python3-venv"],
+            arch: ["sudo pacman -S ffmpeg git python"],
+            fedora: ["sudo dnf install ffmpeg-free git python3"],
+            windows: ["winget install Gyan.FFmpeg\nwinget install Git.Git", "python -m venv venv\nvenv\\Scripts\\Activate.ps1\npip install flask yt-dlp"]
+        };
+        var linuxEnv = document.getElementById("env").textContent;
+        var tabs = document.querySelectorAll(".tabs button");
+
+        tabs.forEach(function (button) {
+            button.onclick = function () {
+                var os = button.dataset.os;
+                tabs.forEach(function (other) {
+                    other.classList.toggle("on", other === button);
+                });
+                document.getElementById("deps").textContent = setup[os][0];
+                document.getElementById("env").textContent = setup[os][1] || linuxEnv;
+                document.getElementById("winNote").hidden = os !== "windows";
+            };
+        });
+
+        fetch("/youxng/supported.txt")
+            .then(function (response) {
+                return response.ok ? response.text() : "";
+            })
+            .then(function (text) {
+                var lines = text.trim().split(/\r?\n/);
+                if (lines.length === 1) {
+                    lines = lines[0].split(",");
+                }
+                var items = lines.map(function (line) {
+                    return line.replace(/^\s*[-*•]\s*/, "").trim();
+                }).filter(Boolean);
+                if (!items.length || items[0].charAt(0) === "<") {
+                    return;
+                }
+                var list = document.getElementById("supported");
+                list.replaceChildren.apply(list, items.map(function (item) {
+                    var entry = document.createElement("li");
+                    entry.textContent = item.replace(/^#+\s*|:$/g, "");
+                    if (/^#|:$/.test(item)) {
+                        entry.className = "group";
+                    }
+                    return entry;
+                }));
+            })
+            .catch(function () {});
 
     </script>
 
